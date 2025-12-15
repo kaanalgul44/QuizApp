@@ -1,0 +1,60 @@
+@model IEnumerable<QuizApp.Models.School.StudentSubmission>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>My Grades - Student</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .container { max-width: 1200px; width: 100%; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #9b59b6; color: white; }
+        .grade { font-size: 1.2em; font-weight: bold; color: #27ae60; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Grades</h1>
+        <nav>
+            <a href="@Url.Action("Dashboard", "Student")">Dashboard</a>
+            <a href="@Url.Action("Logout", "Account")">Logout</a>
+        </nav>
+    </header>
+    <main class="container">
+        <h2>Grade List</h2>
+        @if (Model.Any())
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>Exam</th>
+                        <th>Course</th>
+                        <th>Submitted</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sub in Model)
+                    {
+                        <tr>
+                            <td>@(sub.Exam?.ExamTitle ?? "N/A")</td>
+                            <td>@(sub.Exam?.Course?.CourseName ?? "N/A")</td>
+                            <td>@sub.SubmittedDate.ToString("dd MMM yyyy")</td>
+                            <td class="grade">@sub.Grade?.ToString("0.00")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No graded submissions yet.</p>
+        }
+    </main>
+    <footer><p>School Management System</p></footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+        .content { margin-top: 20px; }
+        .card { border: 1px solid #ddd; padding: 15px; border-radius: 5px; width: 300px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Admin Dashboard</h1>
+        <a href="@Url.Action("Logout", "Account")">Logout</a>
+    </div>
+    <div class="content">
+        <div class="card">
+            <h3>Create Teacher</h3>
+            <p>Register new teachers into the system.</p>
+            <a href="@Url.Action("CreateTeacher", "Account")">Go to Create Teacher</a>
+        </div>
+        <!-- Add more admin features here -->
+    </div>
+</body>
+</html>

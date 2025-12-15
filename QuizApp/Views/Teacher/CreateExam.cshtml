@@ -1,0 +1,41 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Create Exam</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #3498db; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Create Exam</h1>
+        <nav>
+            <a href="@Url.Action("MyExams", "Teacher")">Back</a>
+            <a href="@Url.Action("Dashboard", "Teacher")">Dashboard</a>
+        </nav>
+    </header>
+    <main>
+        <h2>New Exam</h2>
+        <form action="@Url.Action("CreateExam", "Teacher")" method="post" enctype="multipart/form-data">
+            <label>Exam Title</label>
+            <input type="text" name="examTitle" required />
+            <label>Course</label>
+            @Html.DropDownList("courseId", (SelectList)ViewBag.Courses, "Select Course", new { required = "required" })
+            <label>Exam Date</label>
+            <input type="date" name="examDate" required />
+            <label>Deadline (Optional)</label>
+            <input type="datetime-local" name="deadline" />
+            <label>Exam PDF (Optional)</label>
+            <input type="file" name="pdfFile" accept=".pdf" />
+            <button type="submit">Create Exam</button>
+        </form>
+        <a href="@Url.Action("MyExams", "Teacher")" class="back-link">Back to Exams</a>
+    </main>
+    <footer><p>School Management System</p></footer>
+</body>
+</html>

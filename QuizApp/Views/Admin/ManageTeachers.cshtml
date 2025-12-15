@@ -1,0 +1,81 @@
+@model IEnumerable<QuizApp.Models.School.Teacher>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Manage Teachers - Admin</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .container { max-width: 1200px; width: 100%; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #3498db; color: white; }
+        tr:hover { background: #f5f5f5; }
+        .btn-danger { background: #e74c3c; }
+        .btn-success { background: #27ae60; }
+        .badge { padding: 5px 10px; border-radius: 3px; font-size: 12px; color: white; }
+        .badge-success { background: #27ae60; }
+        .badge-warning { background: #f39c12; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Manage Teachers</h1>
+        <nav>
+            <a href="@Url.Action("Dashboard", "Admin")">Dashboard</a>
+            <a href="@Url.Action("Logout", "Account")">Logout</a>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="header">
+            <h2>All Teachers</h2>
+            <a href="@Url.Action("CreateTeacher", "Admin")"><button>+ Add Teacher</button></a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var teacher in Model)
+                {
+                    <tr>
+                        <td>@teacher.TeacherId</td>
+                        <td>@teacher.Name @teacher.Surname</td>
+                        <td>@(teacher.User?.Email ?? "N/A")</td>
+                        <td>@(teacher.Department?.DepartmentName ?? "N/A")</td>
+                        <td>
+                            @if (teacher.IsApproved)
+                            {
+                                <span class="badge badge-success">Approved</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-warning">Pending</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!teacher.IsApproved)
+                            {
+                                <a href="@Url.Action("ApproveTeacher", "Admin", new { id = teacher.TeacherId })"><button class="btn-success">Approve</button></a>
+                            }
+                            <a href="@Url.Action("DeleteTeacher", "Admin", new { id = teacher.TeacherId })" onclick="return confirm('Are you sure?')"><button class="btn-danger">Delete</button></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </main>
+    <footer><p>School Management System</p></footer>
+</body>
+</html>

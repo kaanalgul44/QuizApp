@@ -1,0 +1,35 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Create Announcement</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #3498db; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Create Announcement</h1>
+        <nav>
+            <a href="@Url.Action("Announcements", "Admin")">Back</a>
+            <a href="@Url.Action("Dashboard", "Admin")">Dashboard</a>
+        </nav>
+    </header>
+    <main>
+        <h2>New Announcement</h2>
+        <form action="@Url.Action("CreateAnnouncement", "Admin")" method="post">
+            <label>Title</label>
+            <input type="text" name="title" required />
+            <label>Content</label>
+            <textarea name="content" required style="min-height: 150px;"></textarea>
+            <button type="submit">Post Announcement</button>
+        </form>
+        <a href="@Url.Action("Announcements", "Admin")" class="back-link">Back to Announcements</a>
+    </main>
+    <footer><p>School Management System</p></footer>
+</body>
+</html>

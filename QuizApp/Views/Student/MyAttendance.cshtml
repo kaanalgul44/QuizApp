@@ -1,0 +1,81 @@
+@model IEnumerable<QuizApp.Models.School.Enrollment>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>My Attendance - Student</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .container { max-width: 1200px; width: 100%; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #9b59b6; color: white; }
+        .status { font-weight: bold; }
+        .passed { color: #27ae60; }
+        .failed { color: #e74c3c; }
+        .percentage { color: #7f8c8d; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Attendance</h1>
+        <nav>
+            <a href="@Url.Action("Dashboard", "Student")">Dashboard</a>
+            <a href="@Url.Action("Logout", "Account")">Logout</a>
+        </nav>
+    </header>
+    <main class="container">
+        <h2>Attendance Status</h2>
+        @if (Model != null && Model.Any())
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Attended / Total</th>
+                        <th>Percentage</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var attended = item.AttendedClasses;
+                        var total = item.TotalClasses;
+                        var pct = total > 0 ? (double)attended / total * 100 : 0;
+                        var isPassed = pct >= 80;
+                        
+                        <tr>
+                            <td>@item.Course.CourseName</td>
+                            <td>@attended / @total</td>
+                            <td class="percentage">@pct.ToString("0.0")%</td>
+                            <td>
+                                @if (total == 0)
+                                {
+                                    <span class="status">No Data</span>
+                                }
+                                else if (isPassed)
+                                {
+                                    <span class="status passed">Passed Attendance</span>
+                                }
+                                else
+                                {
+                                    <span class="status failed">Failed (Absenteeism)</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No enrollment records found.</p>
+        }
+    </main>
+    <footer><p>School Management System</p></footer>
+</body>
+</html>

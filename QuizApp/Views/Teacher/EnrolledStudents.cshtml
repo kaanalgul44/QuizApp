@@ -1,0 +1,51 @@
+@model IEnumerable<QuizApp.Models.School.Student>
+@{
+    Layout = null;
+    var course = ViewBag.Course as QuizApp.Models.School.Course;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Enrolled Students</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .container { max-width: 1200px; width: 100%; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #27ae60; color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Enrolled Students: @course?.CourseName</h1>
+        <nav>
+            <a href="@Url.Action("MyCourses", "Teacher")">Back</a>
+            <a href="@Url.Action("Dashboard", "Teacher")">Dashboard</a>
+        </nav>
+    </header>
+    <main class="container">
+        <h2>Student List</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var student in Model)
+                {
+                    <tr>
+                        <td>@student.StudentId</td>
+                        <td>@student.Name @student.Surname</td>
+                        <td>@(student.User?.Email ?? "N/A")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </main>
+    <footer><p>School Management System</p></footer>
+</body>
+</html>

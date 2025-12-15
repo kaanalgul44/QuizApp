@@ -1,0 +1,84 @@
+@model IEnumerable<QuizApp.Models.School.StudentSubmission>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Submissions - Teacher</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .container { max-width: 1200px; width: 100%; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #27ae60; color: white; }
+        .badge { padding: 5px 10px; border-radius: 3px; font-size: 12px; color: white; }
+        .badge-success { background: #27ae60; }
+        .badge-warning { background: #f39c12; }
+        input[type="number"] { width: 80px; padding: 8px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Student Submissions</h1>
+        <nav>
+            <a href="@Url.Action("MyExams", "Teacher")">Back</a>
+            <a href="@Url.Action("Dashboard", "Teacher")">Dashboard</a>
+        </nav>
+    </header>
+    <main class="container">
+        <h2>Submissions</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Submitted</th>
+                    <th>Answer PDF</th>
+                    <th>Status</th>
+                    <th>Grade</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sub in Model)
+                {
+                    <tr>
+                        <td>@(sub.Student?.Name ?? "N/A") @(sub.Student?.Surname ?? "")</td>
+                        <td>@sub.SubmittedDate.ToString("dd MMM yyyy HH:mm")</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(sub.AnswerPdfPath))
+                            {
+                                <a href="@sub.AnswerPdfPath" target="_blank"><button>Download</button></a>
+                            }
+                            else
+                            {
+                                <span>No file</span>
+                            }
+                        </td>
+                        <td>
+                            @if (sub.IsGraded)
+                            {
+                                <span class="badge badge-success">Graded</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-warning">Pending</span>
+                            }
+                        </td>
+                        <td>@(sub.Grade?.ToString("0.00") ?? "-")</td>
+                        <td>
+                            <form action="@Url.Action("GradeSubmission", "Teacher")" method="post" style="display:inline;">
+                                <input type="hidden" name="submissionId" value="@sub.SubmissionId" />
+                                <input type="number" name="grade" step="0.01" min="0" max="100" value="@(sub.Grade?.ToString("0.00") ?? "")" required />
+                                <button type="submit">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </main>
+    <footer><p>School Management System</p></footer>
+</body>
+</html>

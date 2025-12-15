@@ -1,0 +1,46 @@
+@model IEnumerable<QuizApp.Models.School.Announcement>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Announcements - Student</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .container { max-width: 1200px; width: 100%; }
+        .announcement { background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .announcement h3 { color: #9b59b6; margin-bottom: 10px; }
+        .announcement .meta { color: #888; font-size: 12px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Announcements</h1>
+        <nav>
+            <a href="@Url.Action("Dashboard", "Student")">Dashboard</a>
+            <a href="@Url.Action("Logout", "Account")">Logout</a>
+        </nav>
+    </header>
+    <main class="container">
+        <h2>All Announcements</h2>
+        @if (Model.Any())
+        {
+            foreach (var ann in Model)
+            {
+                <div class="announcement">
+                    <h3>@ann.Title</h3>
+                    <p>@ann.Content</p>
+                    <div class="meta">Posted: @ann.CreatedDate.ToString("dd MMM yyyy HH:mm")</div>
+                </div>
+            }
+        }
+        else
+        {
+            <p>No announcements yet.</p>
+        }
+    </main>
+    <footer><p>School Management System</p></footer>
+</body>
+</html>

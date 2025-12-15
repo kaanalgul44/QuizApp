@@ -1,0 +1,62 @@
+@model IEnumerable<QuizApp.Models.School.Exam>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>My Exams - Teacher</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .container { max-width: 1200px; width: 100%; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #27ae60; color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Exams</h1>
+        <nav>
+            <a href="@Url.Action("Dashboard", "Teacher")">Dashboard</a>
+            <a href="@Url.Action("Logout", "Account")">Logout</a>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="header">
+            <h2>All Exams</h2>
+            <a href="@Url.Action("CreateExam", "Teacher")"><button>+ Create Exam</button></a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Course</th>
+                    <th>Exam Date</th>
+                    <th>Deadline</th>
+                    <th>PDF</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var exam in Model)
+                {
+                    <tr>
+                        <td>@exam.ExamTitle</td>
+                        <td>@(exam.Course?.CourseName ?? "N/A")</td>
+                        <td>@exam.ExamDate.ToString("dd MMM yyyy")</td>
+                        <td>@(exam.Deadline?.ToString("dd MMM yyyy HH:mm") ?? "No deadline")</td>
+                        <td>@(string.IsNullOrEmpty(exam.PdfPath) ? "No PDF" : "Uploaded")</td>
+                        <td>
+                            <a href="@Url.Action("Submissions", "Teacher", new { examId = exam.ExamId })"><button>Grade</button></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </main>
+    <footer><p>School Management System</p></footer>
+</body>
+</html>

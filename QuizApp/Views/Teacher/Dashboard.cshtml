@@ -1,0 +1,70 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Teacher Dashboard</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .container { max-width: 1200px; width: 100%; }
+        .stats { display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap; }
+        .stat-card { background: #27ae60; color: white; padding: 25px; border-radius: 10px; flex: 1; min-width: 150px; text-align: center; }
+        .stat-card h3 { font-size: 2em; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .menu-card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .menu-card h3 { color: #2c3e50; margin-bottom: 10px; }
+        .menu-card p { color: #777; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Teacher Panel</h1>
+        <nav>
+            <a href="@Url.Action("Dashboard", "Teacher")">Dashboard</a>
+            <a href="@Url.Action("MyCourses", "Teacher")">My Courses</a>
+            <a href="@Url.Action("MyExams", "Teacher")">My Exams</a>
+            <a href="@Url.Action("Logout", "Account")">Logout</a>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="stats">
+            <div class="stat-card">
+                <h3>@ViewBag.MyCourses</h3>
+                <p>My Courses</p>
+            </div>
+            <div class="stat-card">
+                <h3>@ViewBag.TotalStudents</h3>
+                <p>Total Students</p>
+            </div>
+        </div>
+        <h2>Teacher Menu</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h3>My Courses</h3>
+                <p>View and manage your courses</p>
+                <a href="@Url.Action("MyCourses", "Teacher")"><button>View</button></a>
+            </div>
+            <div class="menu-card">
+                <h3>Create Course</h3>
+                <p>Create a new course</p>
+                <a href="@Url.Action("CreateCourse", "Teacher")"><button>Create</button></a>
+            </div>
+            <div class="menu-card">
+                <h3>My Exams</h3>
+                <p>Create and manage exams</p>
+                <a href="@Url.Action("MyExams", "Teacher")"><button>View</button></a>
+            </div>
+            <div class="menu-card">
+                <h3>Announcements</h3>
+                <p>Post announcements</p>
+                <a href="@Url.Action("Announcements", "Teacher")"><button>View</button></a>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>School Management System - Teacher Panel</p>
+    </footer>
+</body>
+</html>

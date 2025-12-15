@@ -1,0 +1,23 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Teacher Dashboard</h1>
+        <a href="@Url.Action("Logout", "Account")">Logout</a>
+    </div>
+    <div class="content">
+        <p>Welcome, Teacher!</p>
+        <!-- Teacher specific content -->
+    </div>
+</body>
+</html>

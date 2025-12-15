@@ -1,0 +1,46 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Create Student - Admin</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .error { color: #e74c3c; margin-bottom: 15px; text-align: center; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #3498db; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Create Student</h1>
+        <nav>
+            <a href="@Url.Action("ManageStudents", "Admin")">Back</a>
+            <a href="@Url.Action("Dashboard", "Admin")">Dashboard</a>
+        </nav>
+    </header>
+    <main>
+        <h2>New Student</h2>
+        @if (ViewBag.Error != null)
+        {
+            <div class="error">@ViewBag.Error</div>
+        }
+        <form action="@Url.Action("CreateStudent", "Admin")" method="post">
+            <label>First Name</label>
+            <input type="text" name="name" required />
+            <label>Last Name</label>
+            <input type="text" name="surname" required />
+            <label>Email</label>
+            <input type="email" name="email" required />
+            <label>Password</label>
+            <input type="password" name="password" required />
+            <label>Department</label>
+            @Html.DropDownList("departmentId", (SelectList)ViewBag.Departments, "Select Department", new { required = "required" })
+            <button type="submit">Create Student</button>
+        </form>
+        <a href="@Url.Action("ManageStudents", "Admin")" class="back-link">Back to Students</a>
+    </main>
+    <footer><p>School Management System</p></footer>
+</body>
+</html>

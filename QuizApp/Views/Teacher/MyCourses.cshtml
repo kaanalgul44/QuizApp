@@ -1,0 +1,50 @@
+@model IEnumerable<QuizApp.Models.School.Course>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>My Courses - Teacher</title>
+    <link href="~/styles.css" rel="stylesheet" />
+    <style>
+        .container { max-width: 1200px; width: 100%; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .course-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .course-card h3 { color: #27ae60; margin-bottom: 10px; }
+        .course-card .actions { margin-top: 15px; }
+        .course-card .actions a { margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Courses</h1>
+        <nav>
+            <a href="@Url.Action("Dashboard", "Teacher")">Dashboard</a>
+            <a href="@Url.Action("Logout", "Account")">Logout</a>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="header">
+            <h2>Your Courses</h2>
+            <a href="@Url.Action("CreateCourse", "Teacher")"><button>+ Create Course</button></a>
+        </div>
+        <div class="course-grid">
+            @foreach (var course in Model)
+            {
+                <div class="course-card">
+                    <h3>@course.CourseName</h3>
+                    <p>Department: @(course.Department?.DepartmentName ?? "N/A")</p>
+                    <div class="actions">
+                        <a href="@Url.Action("EnrolledStudents", "Teacher", new { courseId = course.CourseId })"><button>Students</button></a>
+                        <a href="@Url.Action("Attendance", "Teacher", new { courseId = course.CourseId })"><button>Attendance</button></a>
+                    </div>
+                </div>
+            }
+        </div>
+    </main>
+    <footer><p>School Management System</p></footer>
+</body>
+</html>
